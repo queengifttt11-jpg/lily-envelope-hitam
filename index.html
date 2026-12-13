@@ -3,711 +3,736 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>with grace</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>A Little Letter for Rayhan ♡</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
 }
 
-html, body {
-    width: 100%;
-    min-height: 100%;
-    overflow: hidden;
+html,body{
+    width:100%;
+    min-height:100%;
+    overflow:hidden;
 }
 
-body {
-    font-family: 'Patrick Hand', cursive;
-    background: #ffffff;
-    color: #111111;
+body{
+    font-family:'Patrick Hand',cursive;
+    background:#fff;
+    color:#111;
 }
 
-#app {
-    position: relative;
-    width: 100vw;
-    height: 100dvh;
-    overflow: hidden;
+#app{
+    position:relative;
+    width:100vw;
+    height:100dvh;
+    overflow:hidden;
 }
 
-.page {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow-x: hidden;
-    overflow-y: auto;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateX(25px);
-    transition: opacity .5s ease, transform .5s ease, visibility .5s;
-    scrollbar-width: none;
+.page{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    overflow-x:hidden;
+    overflow-y:auto;
+    opacity:0;
+    visibility:hidden;
+    transform:translateX(25px);
+    transition:opacity .6s ease,transform .6s ease,visibility .6s;
+    scrollbar-width:none;
 }
 
-.page::-webkit-scrollbar {
-    display: none;
+.page::-webkit-scrollbar{
+    display:none;
 }
 
-.page.active {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(0);
+.page.active{
+    opacity:1;
+    visibility:visible;
+    transform:translateX(0);
 }
 
-/* =================================
-   PAGE 1 - PASSWORD
-================================= */
+/* =========================
+   PIN PAGE
+========================= */
 
-#page1 {
-    background: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 25px;
+#page1{
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+    text-align:center;
 }
 
-.pin-container {
-    width: 100%;
-    max-width: 360px;
+.pin-container{
+    width:min(90%,360px);
 }
 
-.pin-icon {
-    font-size: 48px;
-    margin-bottom: 18px;
+.pin-title{
+    font-size:clamp(30px,8vw,40px);
+    margin-bottom:12px;
 }
 
-.pin-title {
-    font-size: clamp(28px, 8vw, 38px);
-    margin-bottom: 8px;
+.pin-subtitle{
+    font-size:20px;
+    line-height:1.4;
+    margin-bottom:30px;
 }
 
-.pin-subtitle {
-    font-size: 19px;
-    color: #777;
-    margin-bottom: 35px;
+.pin-display{
+    display:flex;
+    justify-content:center;
+    gap:13px;
+    margin:25px 0;
 }
 
-.pin-boxes {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 25px;
+.pin-box{
+    width:52px;
+    height:58px;
+    border:2px solid #111;
+    border-radius:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    background:#fff;
+    transition:.2s;
 }
 
-.pin-box {
-    width: 58px;
-    height: 65px;
-    border: 2px solid #222;
-    border-radius: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: 'Patrick Hand', cursive;
-    font-size: 30px;
-    background: white;
-    transition: .2s;
+.pin-box.filled{
+    background:#111;
+    color:#fff;
 }
 
-.pin-box.filled {
-    background: #111;
-    color: white;
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    max-width:280px;
+    margin:25px auto;
 }
 
-.pin-box.selected {
-    border-width: 3px;
+.keypad button{
+    height:58px;
+    border:2px solid #111;
+    border-radius:14px;
+    background:#fff;
+    color:#111;
+    font-family:inherit;
+    font-size:25px;
+    cursor:pointer;
+    transition:.15s;
 }
 
-.pin-keypad {
-    width: 250px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+.keypad button:active{
+    background:#111;
+    color:#fff;
+    transform:scale(.94);
 }
 
-.pin-key {
-    height: 58px;
-    border: 1.5px solid #222;
-    border-radius: 50%;
-    background: white;
-    color: #111;
-    font-family: 'Patrick Hand', cursive;
-    font-size: 25px;
-    cursor: pointer;
-    transition: .2s;
+.pin-error{
+    min-height:25px;
+    font-size:17px;
+    color:#b00020;
 }
 
-.pin-key:active {
-    background: #111;
-    color: white;
-    transform: scale(.92);
+.pin-clue{
+    font-size:17px;
+    margin-top:10px;
 }
 
-.pin-error {
-    min-height: 25px;
-    margin-top: 20px;
-    color: #c33;
-    font-size: 17px;
+/* =========================
+   ENVELOPE PAGE
+========================= */
+
+#page2{
+    background:#fff;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:25px 20px 45px;
 }
 
-.unlock-btn {
-    margin-top: 12px;
-    padding: 10px 38px;
-    border: 2px solid #111;
-    border-radius: 30px;
-    background: #111;
-    color: white;
-    font-family: inherit;
-    font-size: 21px;
-    cursor: pointer;
+.intro-title{
+    color:#111;
+    font-size:clamp(29px,8vw,38px);
+    line-height:1;
+    margin-bottom:clamp(22px,6vw,32px);
 }
 
-.unlock-btn:active {
-    transform: scale(.95);
+.envelope-container{
+    position:relative;
+    width:clamp(210px,62vw,260px);
+    height:clamp(140px,42vw,170px);
+    cursor:pointer;
+    margin-bottom:clamp(24px,7vw,40px);
+    animation:envelopeFloat 2.2s ease-in-out infinite;
 }
 
-/* =================================
+@keyframes envelopeFloat{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-7px)}
+}
+
+.envelope{
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:100%;
+    height:90%;
+    background:#111;
+    border-radius:9px;
+    overflow:hidden;
+}
+
+.envelope::before,
+.envelope::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    width:0;
+    height:0;
+    border-top:calc(clamp(140px,42vw,170px)*.45) solid transparent;
+    z-index:3;
+}
+
+.envelope::before{
+    left:0;
+    border-right:calc(clamp(210px,62vw,260px)/2) solid #222;
+}
+
+.envelope::after{
+    right:0;
+    border-left:calc(clamp(210px,62vw,260px)/2) solid #222;
+}
+
+.envelope-flap{
+    position:absolute;
+    left:0;
+    top:0;
+    width:0;
+    height:0;
+    border-left:calc(clamp(210px,62vw,260px)/2) solid transparent;
+    border-right:calc(clamp(210px,62vw,260px)/2) solid transparent;
+    border-top:calc(clamp(140px,42vw,170px)*.46) solid #333;
+    z-index:6;
+    transform-origin:top center;
+    transition:transform .8s ease;
+}
+
+.envelope-heart{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-5%);
+    z-index:10;
+    color:#fff;
+    font-family:Arial,sans-serif;
+    font-size:clamp(36px,11vw,48px);
+}
+
+.envelope-container.open .envelope-flap{
+    transform:rotateX(180deg);
+}
+
+.email-hint{
+    color:#111;
+    font-size:clamp(25px,7.5vw,33px);
+    line-height:1.1;
+}
+
+/* =========================
+   FROM TO PAGE
+========================= */
+
+#page3{
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:clamp(18px,5vw,45px);
+}
+
+.email-card{
+    width:min(90vw,850px);
+    min-height:min(58vh,470px);
+    background:#111;
+    border-radius:clamp(16px,4vw,25px);
+    color:#fff;
+    padding:clamp(28px,7vw,45px);
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    transform:rotate(-1deg);
+}
+
+.email-label{
+    display:block;
+    font-size:clamp(18px,5vw,24px);
+    line-height:1;
+    margin-bottom:2px;
+}
+
+.email-value{
+    display:block;
+    font-size:clamp(18px,5vw,24px);
+    line-height:1.1;
+    margin-bottom:12px;
+    overflow-wrap:anywhere;
+}
+
+.email-message-label{
+    margin-top:clamp(22px,6vw,35px);
+    margin-bottom:10px;
+    font-size:clamp(18px,5vw,24px);
+}
+
+.email-message{
+    font-size:clamp(18px,5vw,24px);
+    line-height:1.3;
+    margin-bottom:clamp(30px,8vw,55px);
+}
+
+.attachment{
+    display:block;
+    margin:auto;
+    padding:10px 22px;
+    border:2px solid #fff;
+    border-radius:30px;
+    background:transparent;
+    color:#fff;
+    font-family:'Patrick Hand',cursive;
+    font-size:clamp(18px,5vw,24px);
+    cursor:pointer;
+    transition:.25s;
+}
+
+.attachment:hover{
+    background:#fff;
+    color:#111;
+    transform:scale(1.05);
+}
+
+.attachment:active{
+    transform:scale(.92);
+}
+
+/* =========================
    LONG TEXT PAGES
-================================= */
+========================= */
 
-.long-page {
-    background: #111111;
-    color: #ffffff;
-    padding-bottom: 55px;
+.long-page{
+    background:#111;
+    color:#fff;
+    padding-bottom:60px;
 }
 
-.bunting {
-    position: relative;
-    height: 55px;
-    display: flex;
-    justify-content: center;
-    overflow: hidden;
+.bunting{
+    position:relative;
+    width:100%;
+    height:clamp(45px,12vw,65px);
+    display:flex;
+    justify-content:center;
+    overflow:hidden;
 }
 
-.bunting-line {
-    position: absolute;
-    top: 10px;
-    left: -5%;
-    width: 110%;
-    height: 2px;
-    background: white;
+.bunting-line{
+    position:absolute;
+    top:10px;
+    left:-5%;
+    width:110%;
+    height:2px;
+    background:#fff;
 }
 
-.flag {
-    width: 0;
-    height: 0;
-    border-left: 15px solid transparent;
-    border-right: 15px solid transparent;
-    border-top: 30px solid white;
+.flag{
+    width:0;
+    height:0;
+    border-left:clamp(12px,4vw,18px) solid transparent;
+    border-right:clamp(12px,4vw,18px) solid transparent;
+    border-top:clamp(23px,7vw,34px) solid #fff;
 }
 
-.flag:nth-child(2n) {
-    border-top-color: #111;
+.flag:nth-child(2n){border-top-color:#111}
+.flag:nth-child(3n){border-top-color:#333}
+.flag:nth-child(4n){border-top-color:#fff}
+
+.birthday-content{
+    width:100%;
+    max-width:900px;
+    margin:auto;
+    padding:15px clamp(20px,6vw,40px) 50px;
 }
 
-.flag:nth-child(3n) {
-    border-top-color: #444;
+.birthday-title{
+    color:#fff;
+    font-size:clamp(23px,6vw,30px);
+    line-height:1.25;
+    font-weight:400;
+    margin-bottom:10px;
+    text-align:center;
 }
 
-.birthday-content {
-    width: 100%;
-    max-width: 900px;
-    margin: auto;
-    padding: 15px clamp(20px, 6vw, 40px) 45px;
+.birthday-subtitle{
+    color:#fff;
+    font-size:clamp(17px,4.8vw,20px);
+    line-height:1.4;
+    margin-bottom:22px;
+    text-align:center;
 }
 
-.date-heading {
-    text-align: center;
-    font-size: clamp(24px, 7vw, 34px);
-    margin: 15px 0;
+.birthday-message{
+    color:#fff;
+    font-size:clamp(17px,4.8vw,20px);
+    line-height:1.48;
+    overflow-wrap:anywhere;
 }
 
-.memorial-heading {
-    text-align: center;
-    font-size: clamp(19px, 5vw, 24px);
-    line-height: 1.3;
-    margin-bottom: 8px;
+.birthday-message p{
+    margin-bottom:20px;
 }
 
-.memorial-date {
-    text-align: center;
-    font-size: 19px;
-    margin-bottom: 8px;
+.final-message{
+    text-align:center;
+    color:#fff;
+    font-size:clamp(20px,6vw,24px);
+    line-height:1.3;
+    margin:40px 0 28px;
 }
 
-.memorial-caption {
-    text-align: center;
-    font-size: 17px;
-    color: #cccccc;
-    margin-bottom: 35px;
+.replay-btn{
+    display:block;
+    margin:30px auto 0;
+    padding:9px 27px;
+    border:2px solid #fff;
+    border-radius:30px;
+    background:transparent;
+    color:#fff;
+    font-family:'Patrick Hand',cursive;
+    font-size:clamp(18px,5vw,21px);
+    cursor:pointer;
+    transition:.25s;
 }
 
-.birthday-title {
-    font-size: clamp(20px, 5.5vw, 25px);
-    font-weight: normal;
-    margin-bottom: 20px;
-}
+.replay-btn:active{transform:scale(.9)}
+.replay-btn:hover{background:#fff;color:#111}
 
-.birthday-message {
-    color: #ffffff;
-    font-size: clamp(17px, 4.8vw, 20px);
-    line-height: 1.48;
-    text-align: left;
-    overflow-wrap: anywhere;
-}
-
-.birthday-message p {
-    margin-bottom: 22px;
-}
-
-.final-message {
-    text-align: center;
-    font-size: clamp(21px, 6vw, 25px);
-    margin: 35px 0;
-}
-
-.navigation {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    margin: 35px auto 10px;
-    flex-wrap: wrap;
-}
-
-.nav-btn {
-    padding: 10px 28px;
-    border: 2px solid white;
-    border-radius: 30px;
-    background: transparent;
-    color: white;
-    font-family: inherit;
-    font-size: 19px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.nav-btn:hover {
-    background: white;
-    color: #111;
-}
-
-.nav-btn:active {
-    transform: scale(.93);
-}
-
-.page-indicator {
-    text-align: center;
-    font-size: 16px;
-    color: #aaa;
-    margin-top: 15px;
-}
-
-/* =================================
+/* =========================
    PHOTO PAGE
-================================= */
+========================= */
 
-#page5 {
-    background: white;
-    color: #111;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 30px 20px;
+#page7{
+    background:#fff;
+    color:#111;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px 20px;
 }
 
-.photo-page {
-    width: 100%;
-    max-width: 600px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+.photo-page{
+    width:100%;
+    max-width:600px;
+    min-height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
 }
 
-.photo-label {
-    font-size: 27px;
-    margin-bottom: 25px;
+.photo-label{
+    font-size:clamp(22px,6vw,30px);
+    margin-bottom:25px;
+    color:#111;
 }
 
-.big-photo-frame {
-    width: min(82vw, 400px);
-    aspect-ratio: 4 / 5;
-    background: #111;
-    padding: 10px;
-    box-shadow: 0 15px 35px rgba(0,0,0,.18);
-    transform: rotate(-2deg);
+.big-photo-frame{
+    width:min(82vw,400px);
+    aspect-ratio:4/5;
+    background:#111;
+    padding:10px;
+    box-shadow:0 15px 35px rgba(0,0,0,.18);
+    transform:rotate(-2deg);
 }
 
-.final-photo {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-    filter: grayscale(100%);
+.final-photo{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+    background:#111;
 }
 
-.photo-caption {
-    margin: 25px 0;
-    font-size: 21px;
+.photo-caption{
+    margin-top:25px;
+    margin-bottom:30px;
+    font-size:clamp(18px,5vw,23px);
+    color:#111;
+    line-height:1.3;
 }
 
-#page5 .nav-btn {
-    color: #111;
-    border-color: #111;
+#page7 .replay-btn{
+    border:2px solid #111;
+    color:#111;
+    background:transparent;
 }
 
-#page5 .nav-btn:hover {
-    background: #111;
-    color: white;
+#page7 .replay-btn:hover{
+    background:#111;
+    color:#fff;
 }
 
-/* =================================
+/* =========================
    MUSIC BUTTON
-================================= */
+========================= */
 
-.music-button {
-    position: fixed;
-    right: 14px;
-    bottom: 14px;
-    z-index: 100;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 2px solid white;
-    background: #111;
-    color: white;
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+.music-button{
+    position:fixed;
+    right:14px;
+    bottom:14px;
+    z-index:100;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,.8);
+    background:#111;
+    color:#fff;
+    font-size:19px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
 }
 
-/* =================================
+/* =========================
    FLOATING HEARTS
-================================= */
+========================= */
 
-.heart {
-    position: fixed;
-    bottom: -30px;
-    z-index: 2;
-    color: rgba(255,255,255,.35);
-    pointer-events: none;
-    animation: heartFloat linear forwards;
+.heart{
+    position:fixed;
+    bottom:-30px;
+    z-index:2;
+    color:rgba(255,255,255,.35);
+    pointer-events:none;
+    animation:heartFloat linear forwards;
 }
 
-@keyframes heartFloat {
-    0% {
-        opacity: 0;
-        transform: translateY(0);
-    }
-    15% {
-        opacity: .6;
-    }
-    100% {
-        opacity: 0;
-        transform: translateY(-110vh) rotate(30deg);
+@keyframes heartFloat{
+    0%{opacity:0;transform:translateY(0)}
+    15%{opacity:.6}
+    100%{
+        opacity:0;
+        transform:translateY(-110vh) rotate(30deg);
     }
 }
 
-/* =================================
-   RESPONSIVE
-================================= */
-
-@media (min-width: 700px) {
-    .birthday-message {
-        max-width: 750px;
-        margin-left: auto;
-        margin-right: auto;
+@media(min-width:700px){
+    .email-card{width:min(80vw,850px)}
+    .birthday-message{
+        max-width:750px;
+        margin-left:auto;
+        margin-right:auto;
     }
 }
 
-@media (max-width: 380px) {
-    .pin-keypad {
-        width: 225px;
+@media(max-height:650px){
+    .envelope-container{
+        transform:scale(.78);
+        margin-bottom:0;
     }
-
-    .pin-box {
-        width: 51px;
-        height: 58px;
-    }
-
-    .pin-key {
-        height: 52px;
-    }
+    .email-hint{font-size:24px}
 }
-
 </style>
 </head>
 
 <body>
-
 <div id="app">
 
-<!-- =================================
-     PAGE 1 - PASSWORD PIN
-================================= -->
+<!-- =========================
+     PAGE 1 — PIN
+========================= -->
 
 <section id="page1" class="page active">
-
     <div class="pin-container">
 
-        <div class="pin-icon">♡</div>
-
-        <h1 class="pin-title">A Little Surprise</h1>
+        <h1 class="pin-title">A Little Surprise ♡</h1>
 
         <p class="pin-subtitle">
-          hint : what was the date and month yesterday?
+            Before opening your letter,<br>
+            enter your special PIN.
         </p>
 
-        <div class="pin-boxes">
-            <div class="pin-box" id="box0"></div>
+        <div class="pin-display">
             <div class="pin-box" id="box1"></div>
             <div class="pin-box" id="box2"></div>
             <div class="pin-box" id="box3"></div>
+            <div class="pin-box" id="box4"></div>
         </div>
 
-        <div class="pin-keypad">
+        <div class="pin-error" id="pinError"></div>
 
-            <button class="pin-key" onclick="addPin('1')">1</button>
-            <button class="pin-key" onclick="addPin('2')">2</button>
-            <button class="pin-key" onclick="addPin('3')">3</button>
+        <div class="keypad">
+            <button onclick="addNumber('1')">1</button>
+            <button onclick="addNumber('2')">2</button>
+            <button onclick="addNumber('3')">3</button>
 
-            <button class="pin-key" onclick="addPin('4')">4</button>
-            <button class="pin-key" onclick="addPin('5')">5</button>
-            <button class="pin-key" onclick="addPin('6')">6</button>
+            <button onclick="addNumber('4')">4</button>
+            <button onclick="addNumber('5')">5</button>
+            <button onclick="addNumber('6')">6</button>
 
-            <button class="pin-key" onclick="addPin('7')">7</button>
-            <button class="pin-key" onclick="addPin('8')">8</button>
-            <button class="pin-key" onclick="addPin('9')">9</button>
+            <button onclick="addNumber('7')">7</button>
+            <button onclick="addNumber('8')">8</button>
+            <button onclick="addNumber('9')">9</button>
 
-            <button class="pin-key" onclick="clearPin()">C</button>
-            <button class="pin-key" onclick="addPin('0')">0</button>
-            <button class="pin-key" onclick="deletePin()">⌫</button>
-
+            <button onclick="clearPin()">⌫</button>
+            <button onclick="addNumber('0')">0</button>
+            <button onclick="clearPin()">♡</button>
         </div>
 
-        <p class="pin-error" id="pinError"></p>
+        <p class="pin-clue">hint : what was the date and month yesterday?</p>
+    </div>
+</section>
 
-        <button class="unlock-btn" onclick="checkPin()">
-            unlock ♡
+<!-- =========================
+     PAGE 2 — ENVELOPE
+========================= -->
+
+<section id="page2" class="page">
+
+    <h1 class="intro-title">Hey, Sayang! ♡</h1>
+
+    <div class="envelope-container"
+         id="envelope"
+         onclick="openEnvelope()">
+
+        <div class="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-heart">♥</div>
+        </div>
+
+    </div>
+
+    <div class="email-hint">
+        You've got a little surprise!
+    </div>
+
+</section>
+
+<!-- =========================
+     PAGE 3 — FROM TO
+========================= -->
+
+<section id="page3" class="page">
+
+    <div class="email-card">
+
+        <span class="email-label">From:</span>
+        <span class="email-value">Yuli</span>
+
+        <span class="email-label">To:</span>
+        <span class="email-value">Rayhan</span>
+
+        <div class="email-message-label">Message:</div>
+
+        <div class="email-message">
+            A little note for you! ♡
+        </div>
+
+        <button class="attachment" onclick="openLongText1()">
+            Open your letter
         </button>
 
     </div>
 
 </section>
 
-<!-- =================================
-     PAGE 2 - LONG TEXT 1
-================================= -->
-
-<section id="page2" class="page long-page">
-
-    <div class="bunting">
-        <div class="bunting-line"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-    </div>
-
-    <div class="birthday-content">
-
-        <h1 class="date-heading">
-            19 Desember 2026
-        </h1>
-
-        <h2 class="memorial-heading">
-            A prayer, carried by love, for a soul
-        </h2>
-
-        <p class="memorial-date">
-            19 Desember 1997 - 19 Desember 2026
-        </p>
-
-        <p class="memorial-caption">
-            Remembered with love, embraced in prayers, always.
-        </p>
-
-        <div class="birthday-message">
-
-            <p>
-                Assalamu'alaikum, rayhan.. 
-                haii sayang, hm mungkin kamu ga akan pernah nyangka ya kalau hari ini aku nyiapin sesuatu secara diam-diam untuk mengenang kakak pertama kamu, aku sengaja ga ngasih tau kamu terlebih dulu ya karena aku juga takut sama responnya kamu dan untungnya Allah berpihak banget sama aku karena acara ini dilakukan tanggal 19 Desember malam habis isya dan aku pergi keluar negri setelah nya dan itu 3 hari dan mungkin sibuk ga sempat pegang hp ya hitung-hitung nyiapin mental yupi yang semanis ini hehe, dan kalau respon kamu ke aku jelek nanti karena kamu pikir aku apalah inilah. tenang aku ga sakit hati karena aku mau nonton konser bts terhibur lah ya. oh iya sayang, sebelumnya aku minta maaf banget ya sama kamu, karena aku lakuin ini tanpa sepengetahuan kamu, demiAllah aku ga bermaksud apapun ko, aku ga bermaksud buat melewati batas atau mengambil alih sesuatu yang jadi bagian dari keluarga kamu, aku hanya punya niat ini aja sayang.
-            </p>
-
-            <p>
-                Tanggal 19 Desember ini kakak kamu lahir kan? kamu pasti bertanya-tanya ya aku tau dari mana? jujur ya aku cari tau sendiri dan ketemu hebat kan? aku cari yang bermula aku keceplosan nyebut nama, kamu langsung bilang itu nama papah kamu nah dari situ deh awal mula dari tiktok ternyata nongolnya yang berita cerai asri siapa itu yang cerai ya malas ga ketemu di ig ketemu cuma gada info yauda langsung download fb lagi buat cari tau terus ketemu dan nongol foto kakak kamu, aku langsung bilang "oh ini kakak si rayhan yang dia cerita sampai nangis itu ya" iya aku tau aku ini sok asik ya? aku juga tau aku bukan orang yang pernah kenal dengan kakak kamu, ga akrab juga tapi ada satu hal yang prngen aku inget hari ini, walaupun aku ga kenal, ga akrab tapi beliau itu kakak dari seseorang yang sangat aku sayang.
-            </p>
-
-            <p>
-                aku masih inget pas pertama kali kamu mulai terbuka sama aku dan kamu ceritain tentang kakak kamu dengan bangga tapi ditengah kamu ceritain tentang kakak kamu juga, kamu menangis. ingat malam itu? saat aku masih sibuk mengerjakan kerjaan untuk persiapan meeting buat besok. aku tetap fokus mendengar cerita kamu, dan tanpa kamu tau aku juga ikut menangis. sejak saat itu, aku tahu bahwa ada seseorang yang begitu berarti dalam hidupmu, seseorang yang meskipun sudah tidak bisa kamu temui, namanya masih memiliki tempat tersendiri di hatimu. dan karena itu, aku ingin melakukan sesuatu untuk hari ini.
-            </p>
-
-            <p>
-                aku memilih untuk mengadakan kegiatan kecil dirumah anak yatim ditempat aku, aku ingin berbagi makanan, sedikit santunan dan kebahagiaan dengan anak-anak disini. aku ingin menjadikan hari lahir kakak kamu sebagai pengingat untuk berbagi, aku ingin ada banyak doa yang dipanjatkan yang InsyaAllah akan tersampaikan ke kakakmu, ada anak-anak yang tersenyum. semoga Allah menerima setiap doa yang dipanjatkan buat kakak kamu dari kita semua. semoga jika Allah berkenan, pahala dari kegiatan ini dapat menjadikan hadiah untuk almarhum kakak kamu ya sayang.
-            </p>
-
-            <p>
-                untuk kakakmu, aku emang ga kenal dia, tapi aku ingin menyertakan namanya dalam doa. semoga Allah mengampuni segala dosanya, menerima amal ibadahnya, melapangkan kuburnya, menerangi tempat peristirahatannya, dan melimpahkan rahmatNya kepadamu. semoga segala kebaikan yang pernah kamu tinggalkan menjadi kenangan indah bagi orang-orang yang menyayangimu. semoga Allah menjaga orang-orang yang masih merindukan kamu, memberikan ketenangan bagi mereka. hari ini aku dan ibu bapak pengurus rumah yatim dan anak-anak izin ikut mendoakan kamu, semoga sampai kepada Allah dan Allah sampaikan kepadamu. Happy Birthday in jannah yah kak, selamat hari lahir di keabadian, kak. semoga Allah menempatkanmu di tempat terbaik di sisi-Nya.
-            </p>
-
-            <p>
-                untuk rayhan
-                hi sayanggg, aku ingin kamu tau, aku melakukan ini bukan untuk mendapatkan pujian sayang, bukan juga agar kamu merasa berhutang sama aku, tidak sayang. no i’m just doing what i want, sayang.
-            </p>
-
-            <p>
-                aku hanya ingin kamu tau, kalau seseorang yang menjadi bagian terpenting dalam hidupmu juga aku inget dalam do'a-do'a ku. aku mungkin ga kenal seluruh ceritamu sayang. aku gatau semua kenangan yang kamu simpan tentang kakak kamu, tapi aku ingin belajar menghargai hal-hal yang berarti dalam hidup kamu, termasuk orang yang pernah hadir dan menjadi bagian dari perjalanan hidupmu.
-            </p>
-
-            <p>
-                kamu tau? aku menyayangimu, dan aku tau kamu memiliki cerita sebelum aku hadir. aku tidak hanya ingin menyayangi dirimu yang sekarang aku kenal, tapi juga belajar menghormati hal-hal yang membentuk dirimu. aku gabisa mengembalikan seseorang yang kamu rindukan sayang, tapi melalui kegiatan ini aku ingin mengenang dengan cara yang baik. semoga kamu ga keberatan ya dengan apa yang aku lakuin? tanpa ada harapan apapun selain semoga Allah menerima ini dan akan disampaikan ke kakak kamu.
-            </p>
-
-            <p>
-                dan sayang, maaf ya kalau aku lancang dan kurang sopan karena melakukan ini tanpa izin atau sepengetahuan kamu. aku benar-benar ga punya maksud buruk. aku cuma berpikir kakak kamu membutuhkan banyak doa. jadi, aku ingin berbagi sedikit rezeki, menyantuni anak-anak yatim atas nama kakak kamu, membagikan sembako, dan mengadakan doa bersama. semoga setiap kebaikan kecil ini menjadi doa yang sampai untuk kakak kamu. sekali lagi, maaf ya kalau caraku kurang tepat.
-            </p>
-
-        </div>
-
-        <div class="navigation">
-
-            <button class="nav-btn" onclick="goToPage(1)">
-                Previous
-            </button>
-
-            <button class="nav-btn" onclick="goToPage(3)">
-                Next ♡
-            </button>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- =================================
-     PAGE 3 - LONG TEXT 2
-================================= -->
-
-<section id="page3" class="page long-page">
-
-    <div class="bunting">
-        <div class="bunting-line"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-    </div>
-
-    <div class="birthday-content">
-
-        <div class="birthday-message">
-
-            <p>
-                satu hal lagi yang ingin aku tuliskan di sini, sayang. aku berharap kamu ga pernah merasa bahwa kamu harus menyimpan semuanya sendirian. aku tahu ada banyak hal dalam kehidupan yang mungkin ga mudah untuk diceritakan, ada perasaan yang terkadang sulit dijelaskan, dan ada hari-hari ketika seseorang hanya ingin dimengerti tanpa harus menjelaskan apa pun. aku mungkin belum bisa menjadi seseorang yang selalu memahami segala hal tentang dirimu, tetapi aku ingin terus belajar.
-            </p>
-
-            <p>
-                aku juga berharap kamu ga pernah kehilangan kesempatan untuk menikmati hidup hanya karena ada hal-hal yang pernah membuatmu bersedih. pergilah sejauh yang kamu impikan, belajarlah setinggi yang kamu inginkan, bangunlah kehidupan yang selama ini kamu doakan. jangan lupa menikmati setiap proses kecil yang mungkin sekarang terasa biasa saja. kelak, bisa jadi justru hal-hal sederhana itulah yang paling kamu syukuri.
-            </p>
-
-            <p>
-                sayang, kalau suatu hari nanti kamu berhasil mencapai sesuatu yang selama ini kamu perjuangkan, aku harap kamu akan memberikan sedikit waktu untuk melihat ke belakang dan menyadari betapa jauhnya kamu sudah berjalan. jangan terlalu keras kepada dirimu sendiri hanya karena ada sesuatu yang belum berhasil kamu capai. kamu juga manusia yang berhak beristirahat, berhak merasa lelah, dan berhak mendapatkan kebahagiaan tanpa harus selalu membuktikan sesuatu kepada siapa pun.
-            </p>
-
-            <p>
-                aku ttida tahu bagaimana kehidupan kita beberapa tahun mendatang. aku tidak tahu akan seperti apa dunia, bagaimana keadaan kita, atau sejauh apa perjalanan yang akan kita tempuh. namun, ada satu hal yang ingin aku sampaikan melalui tulisan ini jangan pernah berhenti menjadi seseorang yang memiliki hati baik. jangan sampai kesibukan, ambisi, kekecewaan, atau pengalaman hidup membuatmu kehilangan kelembutan yang ada dalam dirimu.
-            </p>
-
-            <p>
-                dan untuk hari ini, aku ingin kamu tahu bahwa ada banyak hal baik yang masih bisa kita lakukan selama allah masih memberikan kesempatan untuk hidup. kita mungkin tidak selalu bisa mengubah keadaan, tidak selalu bisa memperbaiki masa lalu, dan tidak selalu bisa memberikan sesuatu yang besar kepada orang lain. tetapi kita masih bisa berbagi, membantu, mendoakan, dan membuat kehidupan seseorang sedikit lebih ringan.
-            </p>
-
-            <p>
-                mungkin kegiatan hari ini hanya berlangsung beberapa jam. anak-anak akan kembali ke aktivitas mereka, makanan akan habis, sembako berbagi ke jalanan akan habis, uang cepat habis juga dan hari akan berganti seperti biasanya. namun, aku berharap kebaikan yang dilakukan hari ini tidak berhenti hanya pada tanggal 19 desember. semoga ini juga menjadi pengingat untukku sendiri bahwa hidup bukan hanya tentang apa yang berhasil kita kumpulkan, tetapi juga tentang apa yang bisa kita berikan selama masih memiliki kesempatan.
-            </p>
-
-            <p>
-                aku ingin suatu hari nanti, ketika kita melihat kembali perjalanan hidup kita, kita tidak hanya mengingat tempat-tempat yang pernah dikunjungi, barang-barang yang pernah dibeli, atau pencapaian yang pernah diraih. aku ingin kita juga bisa mengingat orang-orang yang pernah kita bantu, senyum yang pernah kita hadirkan, dan kebaikan-kebaikan kecil yang mungkin tidak pernah kita ceritakan kepada siapa pun.
-            </p>
-
-            <p>
-                terima kasih sudah mempercayakan beberapa cerita kehidupanmu kepadaku, rayhan. terima kasih karena pernah membiarkanku mendengar cerita yang mungkin tidak mudah untuk kamu sampaikan. aku tidak menganggap kepercayaan seperti itu sebagai sesuatu yang sederhana. ada hal-hal yang memang tidak bisa dibeli dengan apa pun, dan salah satunya adalah kesempatan untuk mengenal sisi kehidupan seseorang yang tidak selalu diperlihatkan kepada dunia.
-            </p>
-
-            <p>
-                aku harap kamu membaca surat ini tanpa merasa harus mencari jawaban atau memikirkan bagaimana cara membalasnya. bacalah ketika kamu punya waktu, ketika pikiranmu sedang tenang, dan ketika kamu benar-benar ingin membacanya. tidak perlu terburu-buru.
-            </p>
-
-            <p>
-                pada akhirnya, aku hanya ingin tanggal 19 desember ini menjadi hari yang diisi dengan kebaikan. bukan hanya tentang seseorang yang sedang kita kenang, tetapi juga tentang kehidupan yang masih allah titipkan kepada kita hari ini. tentang kesempatan untuk berbuat baik, tentang keluarga yang masih bisa kita peluk, tentang orang-orang yang masih bisa kita ajak berbicara, dan tentang waktu yang sebaiknya kita hargai selagi masih ada.
-            </p>
-
-            <p>
-                semoga allah selalu memberikan kita kesempatan untuk menjadi manusia yang lebih baik dari hari kemarin. semoga setiap langkah yang kita ambil membawa manfaat, bukan hanya untuk diri sendiri, tetapi juga untuk orang-orang di sekitar kita.
-            </p>
-
-            <p>
-                and rayhan, wherever life takes you, i hope you will always have a reason to be grateful, a heart that remains kind, and a life filled with things worth smiling for. with all the sincerity i could put into these words. may Allah always protect you and those you love.
-            </p>
-
-        </div>
-
-        <div class="navigation">
-
-            <button class="nav-btn" onclick="goToPage(2)">
-                Previous
-            </button>
-
-            <button class="nav-btn" onclick="goToPage(4)">
-                Next ♡
-            </button>
-
-        </div>
-
-
-    </div>
-
-</section>
-
-<!-- =================================
-     PAGE 4 - LONG TEXT 3
-================================= -->
+<!-- =========================
+     PAGE 4 — LONG TEXT 1
+========================= -->
 
 <section id="page4" class="page long-page">
 
     <div class="bunting">
         <div class="bunting-line"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
-        <div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div>
+    </div>
+
+    <div class="birthday-content">
+
+        <h2 class="birthday-title">
+            19 Desember 2026<br>
+            A prayer, carried by love, for a soul
+        </h2>
+
+        <div class="birthday-subtitle">
+            19 Desember 1997 - 19 Desember 2026<br>
+            Remembered with love, embraced in prayers, always.
+        </div>
+
+        <div class="birthday-message">
+
+            <p>
+            Assalamu'alaikum, rayhan..<br>
+            haii sayang, hm mungkin kamu ga akan pernah nyangka ya kalau hari ini aku nyiapin sesuatu secara diam-diam untuk mengenang kakak pertama kamu, aku sengaja ga ngasih tau kamu terlebih dulu ya karena aku juga takut sama responnya kamu dan untungnya Allah berpihak banget sama aku karena acara ini dilakukan tanggal 19 Desember malam habis isya dan aku pergi keluar negri setelah nya dan itu 3 hari dan mungkin sibuk ga sempat pegang hp ya hitung-hitung nyiapin mental yupi yang semanis ini hehe, dan kalau respon kamu ke aku jelek nanti karena kamu pikir aku apalah inilah. tenang aku ga sakit hati karena aku mau nonton konser bts terhibur lah ya. oh iya sayang, sebelumnya aku minta maaf banget ya sama kamu, karena aku lakuin ini tanpa sepengetahuan kamu, demiAllah aku ga bermaksud apapun ko, aku ga bermaksud buat melewati batas atau mengambil alih sesuatu yang jadi bagian dari keluarga kamu, aku hanya punya niat ini aja sayang.
+            </p>
+
+            <p>
+            Tanggal 19 Desember ini kakak kamu lahir kan? kamu pasti bertanya-tanya ya aku tau dari mana? jujur ya aku cari tau sendiri dan ketemu hebat kan? aku cari yang bermula aku keceplosan nyebut nama, kamu langsung bilang itu nama papah kamu nah dari situ deh awal mula dari tiktok ternyata nongolnya yang berita cerai asri siapa itu yang cerai ya malas ga ketemu di ig ketemu cuma gada info yauda langsung download fb lagi buat cari tau terus ketemu dan nongol foto kakak kamu, aku langsung bilang "oh ini kakak si rayhan yang dia cerita sampai nangis itu ya" iya aku tau aku ini sok asik ya? aku juga tau aku bukan orang yang pernah kenal dengan kakak kamu, ga akrab juga tapi ada satu hal yang prngen aku inget hari ini, walaupun aku ga kenal, ga akrab tapi beliau itu kakak dari seseorang yang sangat aku sayang. aku masih inget pas pertama kali kamu mulai terbuka sama aku dan kamu ceritain tentang kakak kamu dengan bangga tapi ditengah kamu ceritain tentang kakak kamu juga, kamu menangis. ingat malam itu? saat aku masih sibuk mengerjakan kerjaan untuk persiapan meeting buat besok. aku tetap fokus mendengar cerita kamu, dan tanpa kamu tau aku juga ikut menangis. sejak saat itu, aku tahu bahwa ada seseorang yang begitu berarti dalam hidupmu, seseorang yang meskipun sudah tidak bisa kamu temui, namanya masih memiliki tempat tersendiri di hatimu. dan karena itu, aku ingin melakukan sesuatu untuk hari ini. aku memilih untuk mengadakan kegiatan kecil dirumah anak yatim ditempat aku, aku ingin berbagi makanan, sedikit santunan dan kebahagiaan dengan anak-anak disini. aku ingin menjadikan hari lahir kakak kamu sebagai pengingat untuk berbagi, aku ingin ada banyak doa yang dipanjatkan yang InsyaAllah akan tersampaikan ke kakakmu, ada anak-anak yang tersenyum. semoga Allah menerima setiap doa yang dipanjatkan buat kakak kamu dari kita semua. semoga jika Allah berkenan, pahala dari kegiatan ini dapat menjadikan hadiah untuk almarhum kakak kamu ya sayang.
+            </p>
+
+            <p>
+            untuk kakakmu, aku emang ga kenal dia, tapi aku ingin menyertakan namanya dalam doa. semoga Allah mengampuni segala dosanya, menerima amal ibadahnya, melapangkan kuburnya, menerangi tempat peristirahatannya, dan melimpahkan rahmatNya kepadamu. semoga segala kebaikan yang pernah kamu tinggalkan menjadi kenangan indah bagi orang-orang yang menyayangimu. semoga Allah menjaga orang-orang yang masih merindukan kamu, memberikan ketenangan bagi mereka. hari ini aku dan ibu bapak pengurus rumah yatim dan anak-anak izin ikut mendoakan kamu, semoga sampai kepada Allah dan Allah sampaikan kepadamu. Happy Birthday in jannah yah kak, selamat hari lahir di keabadian, kak. semoga Allah menempatkanmu di tempat terbaik di sisi-Nya.
+            </p>
+
+            <p>
+            untuk rayhan<br>
+            hi sayanggg, aku ingin kamu tau, aku melakukan ini bukan untuk mendapatkan pujian sayang, bukan juga agar kamu merasa berhutang sama aku, tidak sayang. no i’m just doing what i want, sayang.
+            </p>
+
+            <p>
+            aku hanya ingin kamu tau, kalau seseorang yang menjadi bagian terpenting dalam hidupmu juga aku inget dalam do'a-do'a ku. aku mungkin ga kenal seluruh ceritamu sayang. aku gatau semua kenangan yang kamu simpan tentang kakak kamu, tapi aku ingin belajar menghargai hal-hal yang berarti dalam hidup kamu, termasuk orang yang pernah hadir dan menjadi bagian dari perjalanan hidupmu. kamu tau? aku menyayangimu, dan aku tau kamu memiliki cerita sebelum aku hadir. aku tidak hanya ingin menyayangi dirimu yang sekarang aku kenal, tapi juga belajar menghormati hal-hal yang membentuk dirimu. aku gabisa mengembalikan seseorang yang kamu rindukan sayang, tapi melalui kegiatan ini aku ingin mengenang dengan cara yang baik. semoga kamu ga keberatan ya dengan apa yang aku lakuin? tanpa ada harapan apapun selain semoga Allah menerima ini dan akan disampaikan ke kakak kamu. dan sayang, maaf ya kalau aku lancang dan kurang sopan karena melakukan ini tanpa izin atau sepengetahuan kamu. aku benar-benar ga punya maksud buruk. aku cuma berpikir kakak kamu membutuhkan banyak doa. jadi, aku ingin berbagi sedikit rezeki, menyantuni anak-anak yatim atas nama kakak kamu, membagikan sembako, dan mengadakan doa bersama. semoga setiap kebaikan kecil ini menjadi doa yang sampai untuk kakak kamu. sekali lagi, maaf ya kalau caraku kurang tepat.
+            </p>
+
+        </div>
+
+        <button class="replay-btn" onclick="openLongText2()">
+           Next ♡
+        </button>
+
+    </div>
+</section>
+
+<!-- =========================
+     PAGE 5 — LONG TEXT 2
+========================= -->
+
+<section id="page5" class="page long-page">
+
+    <div class="bunting">
+        <div class="bunting-line"></div>
+        <div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div>
     </div>
 
     <div class="birthday-content">
@@ -715,126 +740,141 @@ body {
         <div class="birthday-message">
 
             <p>
-                dan satu hal lagi, sayang. jangan pernah lupa untuk berterima kasih kepada kedua orang tuamu. kepada mereka yang sudah membesarkanmu, mendidikmu, mengajarkan banyak hal tentang kehidupan, mendukung langkah-langkahmu, dan tetap mengusahakan yang terbaik untukmu dengan segala kemampuan yang mereka miliki. mungkin tidak semua perjuangan mereka selalu terlihat olehmu, mungkin ada banyak hal yang mereka korbankan tanpa pernah mereka ceritakan. tetapi percayalah, ada doa-doa yang selalu mereka titipkan untuk kehidupanmu, bahkan ketika kamu sendiri tidak mengetahuinya.
+            satu hal lagi yang ingin aku tuliskan di sini, sayang. aku berharap kamu ga pernah merasa bahwa kamu harus menyimpan semuanya sendirian. aku tahu ada banyak hal dalam kehidupan yang mungkin ga mudah untuk diceritakan, ada perasaan yang terkadang sulit dijelaskan, dan ada hari-hari ketika seseorang hanya ingin dimengerti tanpa harus menjelaskan apa pun. aku mungkin belum bisa menjadi seseorang yang selalu memahami segala hal tentang dirimu, tetapi aku ingin terus belajar. aku juga berharap kamu ga pernah kehilangan kesempatan untuk menikmati hidup hanya karena ada hal-hal yang pernah membuatmu bersedih. pergilah sejauh yang kamu impikan, belajarlah setinggi yang kamu inginkan, bangunlah kehidupan yang selama ini kamu doakan. jangan lupa menikmati setiap proses kecil yang mungkin sekarang terasa biasa saja. kelak, bisa jadi justru hal-hal sederhana itulah yang paling kamu syukuri.
             </p>
 
             <p>
-                hormati mereka, sayangi mereka, bahagiakan mereka selagi masih ada kesempatan. jangan hanya ingin menjadi seseorang yang berhasil di mata dunia, tetapi jadilah seseorang yang keberhasilannya juga bisa membuat kedua orang tuamu tersenyum dengan bangga. puaskan hati mereka melalui hasil dari setiap perjuangan yang selama ini kamu usahakan. tunjukkan bahwa segala pendidikan, nasihat, dukungan, dan pengorbanan yang mereka berikan tidak pernah sia-sia.
+            sayang, kalau suatu hari nanti kamu berhasil mencapai sesuatu yang selama ini kamu perjuangkan, aku harap kamu akan memberikan sedikit waktu untuk melihat ke belakang dan menyadari betapa jauhnya kamu sudah berjalan. jangan terlalu keras kepada dirimu sendiri hanya karena ada sesuatu yang belum berhasil kamu capai. kamu juga manusia yang berhak beristirahat, berhak merasa lelah, dan berhak mendapatkan kebahagiaan tanpa harus selalu membuktikan sesuatu kepada siapa pun. aku ttida tahu bagaimana kehidupan kita beberapa tahun mendatang. aku tidak tahu akan seperti apa dunia, bagaimana keadaan kita, atau sejauh apa perjalanan yang akan kita tempuh. namun, ada satu hal yang ingin aku sampaikan melalui tulisan ini jangan pernah berhenti menjadi seseorang yang memiliki hati baik. jangan sampai kesibukan, ambisi, kekecewaan, atau pengalaman hidup membuatmu kehilangan kelembutan yang ada dalam dirimu.
             </p>
 
             <p>
-                aku berharap suatu hari nanti kamu bisa melihat mereka menikmati hasil dari segala lelah yang pernah mereka lalui untuk membesarkanmu ya dan apabila suatu hari nanti kamu sudah sampai pada titik yang selama ini kamu perjuangkan, ketika kedua orang tuamu sudah bisa tersenyum melihat pencapaianmu, ketika kamu sudah memiliki kehidupan yang lebih tertata dan siap memikul tanggung jawab yang lebih besar, semoga allah mempertemukanmu dengan seseorang yang bukan hanya ingin menemanimu menikmati dunia, tetapi juga ingin berjalan bersamamu menuju akhirat.
+            dan untuk hari ini, aku ingin kamu tahu bahwa ada banyak hal baik yang masih bisa kita lakukan selama allah masih memberikan kesempatan untuk hidup. kita mungkin tidak selalu bisa mengubah keadaan, tidak selalu bisa memperbaiki masa lalu, dan tidak selalu bisa memberikan sesuatu yang besar kepada orang lain. tetapi kita masih bisa berbagi, membantu, mendoakan, dan membuat kehidupan seseorang sedikit lebih ringan. mungkin kegiatan hari ini hanya berlangsung beberapa jam. anak-anak akan kembali ke aktivitas mereka, makanan akan habis, sembako berbagi ke jalanan akan habis, uang cepat habis juga dan hari akan berganti seperti biasanya. namun, aku berharap kebaikan yang dilakukan hari ini tidak berhenti hanya pada tanggal 19 desember. semoga ini juga menjadi pengingat untukku sendiri bahwa hidup bukan hanya tentang apa yang berhasil kita kumpulkan, tetapi juga tentang apa yang bisa kita berikan selama masih memiliki kesempatan.
             </p>
 
             <p>
-                seseorang yang nantinya bisa kamu tuntun menuju jannah-Nya, yang bersedia belajar bersamamu, saling mengingatkan ketika salah, saling menguatkan ketika lelah, dan saling menggenggam ketika kehidupan tidak berjalan sesuai harapan. seseorang yang tidak hanya ingin menjadi pasanganmu dalam keadaan bahagia, tetapi juga ingin menjadi temanmu dalam memperbaiki diri dan mendekatkan hati kepada Allah.
+            aku ingin suatu hari nanti, ketika kita melihat kembali perjalanan hidup kita, kita tidak hanya mengingat tempat-tempat yang pernah dikunjungi, barang-barang yang pernah dibeli, atau pencapaian yang pernah diraih. aku ingin kita juga bisa mengingat orang-orang yang pernah kita bantu, senyum yang pernah kita hadirkan, dan kebaikan-kebaikan kecil yang mungkin tidak pernah kita ceritakan kepada siapa pun. terima kasih sudah mempercayakan beberapa cerita kehidupanmu kepadaku, rayhan. terima kasih karena pernah membiarkanku mendengar cerita yang mungkin tidak mudah untuk kamu sampaikan. aku tidak menganggap kepercayaan seperti itu sebagai sesuatu yang sederhana. ada hal-hal yang memang tidak bisa dibeli dengan apa pun, dan salah satunya adalah kesempatan untuk mengenal sisi kehidupan seseorang yang tidak selalu diperlihatkan kepada dunia.
             </p>
 
             <p>
-                aku berharap kalian tidak hanya sibuk membangun rumah yang indah di dunia, tetapi juga sama-sama berusaha mempersiapkan tempat terbaik di akhirat. saling mengajarkan hal-hal baik, saling menjaga ibadah, saling mendoakan, dan tidak membiarkan satu sama lain berjalan terlalu jauh dari Allah. karena menurutku, salah satu bentuk cinta yang paling indah adalah ketika dua orang tidak hanya ingin bersama selama hidup di dunia, tetapi juga sama-sama berusaha agar kelak bisa dipertemukan kembali di surga-Nya.
+            aku harap kamu membaca surat ini tanpa merasa harus mencari jawaban atau memikirkan bagaimana cara membalasnya. bacalah ketika kamu punya waktu, ketika pikiranmu sedang tenang, dan ketika kamu benar-benar ingin membacanya. tidak perlu terburu-buru. pada akhirnya, aku hanya ingin tanggal 19 desember ini menjadi hari yang diisi dengan kebaikan. bukan hanya tentang seseorang yang sedang kita kenang, tetapi juga tentang kehidupan yang masih allah titipkan kepada kita hari ini. tentang kesempatan untuk berbuat baik, tentang keluarga yang masih bisa kita peluk, tentang orang-orang yang masih bisa kita ajak berbicara, dan tentang waktu yang sebaiknya kita hargai selagi masih ada. semoga allah selalu memberikan kita kesempatan untuk menjadi manusia yang lebih baik dari hari kemarin. semoga setiap langkah yang kita ambil membawa manfaat, bukan hanya untuk diri sendiri, tetapi juga untuk orang-orang di sekitar kita.
             </p>
 
             <p>
-                semoga kamu tidak terburu-buru dalam menentukan perjalanan hidupmu, rayhan. selesaikan apa yang sedang kamu perjuangkan, bahagiakan kedua orang tuamu, persiapkan dirimu menjadi laki-laki yang bertanggung jawab, dan jangan lupa memperbaiki hubunganmu dengan Allah. semoga ketika waktunya tiba, kamu sudah menjadi seseorang yang bukan hanya siap menerima cinta, tetapi juga siap memimpin, menjaga, menghargai, dan membawa seseorang yang kamu pilih menuju kebaikan.
-            </p>
-
-            <p>
-                dan di antara semua harapan yang aku tuliskan untuk kehidupanmu, ada satu hal yang diam-diam selalu aku doakan, yaitu semoga kamu tidak pernah kehilangan alasan untuk tetap menjadi seseorang yang baik, meskipun kehidupan terkadang tidak berjalan sesuai dengan apa yang kamu inginkan. semoga setiap langkah yang kamu ambil selalu diberikan kemudahan, setiap keputusan yang kamu pilih membawa kebaikan, dan setiap kesulitan yang kamu hadapi menjadikanmu laki-laki yang lebih kuat, lebih bijaksana, serta lebih dekat kepada Allah.
-            </p>
-
-            <p>
-                aku ga tau sejauh apa perjalanan hidup akan membawa kita nantinya. ada banyak hal yang belum bisa kita pastikan, ada masa depan yang masih menjadi rahasia Allah, dan ada begitu banyak kemungkinan yang belum pernah kita bayangkan. tetapi satu hal yang ingin kamu tahu, aku selalu berharap kehidupan memperlakukanmu dengan baik. aku ingin melihatmu tumbuh, mencapai hal-hal yang selama ini kamu impikan, menikmati hasil dari kerja kerasmu sendiri, dan suatu hari nanti bisa berkata kepada dirimu sendiri bahwa semua perjuanganmu ternyata tidak sia-sia.
-            </p>
-
-            <p>
-                kalau suatu hari nanti kamu merasa lelah dengan dunia, semoga kamu selalu ingat bahwa kamu tidak harus menjadi kuat setiap waktu. kamu boleh beristirahat, boleh merasa sedih, boleh mengakui bahwa ada hal-hal yang tidak sanggup kamu hadapi sendirian. jangan terlalu keras kepada dirimu sendiri hanya karena kamu memiliki banyak tanggung jawab dan impian yang ingin diwujudkan. kamu juga manusia yang berhak merasakan tenang, bahagia, dicintai, dan dihargai.
-            </p>
-
-            <p>
-                aku mungkin tidak selalu memiliki kata-kata yang tepat untuk setiap keadaanmu. mungkin ada saatnya aku tidak tau bagaimana cara memahami isi pikiranmu, atau bagaimana membuat keadaan terasa sedikit lebih ringan. tetapi percayalah, aku selalu ingin belajar memahami dirimu, bukan hanya ketika kamu sedang bahagia dan penuh semangat, melainkan juga ketika kamu sedang berada di titik terendah dalam hidupmu.
-            </p>
-
-            <p>
-                dan jika suatu hari nanti Allah mengizinkanku menjadi bagian dari perjalanan panjangmu, aku berharap kita bisa tumbuh tanpa harus saling membatasi impian masing-masing. aku ingin melihatmu berhasil dengan segala hal yang kamu perjuangkan, begitu pula aku ingin terus mengusahakan kehidupan dan masa depanku sendiri. aku ingin kita menjadi dua manusia yang saling mendukung, bukan saling menghalangi saling menguatkan, bukan saling melemahkan dan saling mengingatkan bahwa kehidupan ini bukan hanya tentang siapa yang lebih cepat sampai, tetapi tentang bagaimana kita tetap berada di jalan yang benar.
-            </p>
-
-            <p>
-                aku tidak ingin cinta membuatmu berhenti mengejar cita-cita, dan aku pun tidak ingin cita-citaku membuat kita lupa untuk saling menghargai. jika memang kita ditakdirkan untuk berjalan bersama, semoga kita bisa menjadi tempat pulang yang menenangkan satu sama lain. bukan rumah yang selalu sempurna tanpa perbedaan, tetapi rumah yang di dalamnya ada kesediaan untuk mendengarkan, memahami, memaafkan, dan memperbaiki segala sesuatu bersama-sama.
-            </p>
-
-            <p>
-                aku ingin suatu hari nanti, ketika kita mengingat kembali masa-masa sulit yang pernah dilewati, kita bisa tersenyum karena ternyata Allah telah membawa kita sejauh ini. kita bisa mengenang bagaimana masing-masing dari kita pernah berjuang dengan caranya sendiri, bagaimana kita pernah memiliki banyak ketakutan, dan bagaimana doa-doa yang dahulu hanya bisa kita langitkan perlahan menemukan jalannya.
-            </p>
-
-            <p>
-                rayhan, terima kasih sudah menjadi seseorang yang pernah hadir dan memberikan warna dalam bagian kehidupanku. aku tidak tau bagaimana kamu akan mengingat semua ini nantinya, tetapi aku berharap kamu bisa memahami bahwa segala sesuatu yang aku tuliskan bukan semata-mata karena aku ingin menjadi seseorang yang penting dalam hidupmu. aku hanya ingin menyampaikan betapa berharganya kehidupanmu, betapa banyak hal baik yang masih pantas kamu dapatkan, dan betapa besar harapanku agar kamu selalu menemukan kebahagiaan dalam setiap perjalananmu.
-            </p>
-
-            <p>
-                jangan pernah merasa bahwa kamu harus membuktikan segalanya kepada semua orang. cukup teruslah menjadi lebih baik dari dirimu yang kemarin. perjuangkan apa yang memang layak diperjuangkan, jaga orang-orang yang tulus menyayangimu, dan jangan sampai kesibukan mengejar masa depan membuatmu lupa menikmati kehidupan yang sedang kamu jalani hari ini.
-            </p>
-
-            <p>
-                semoga Allah selalu menjaga langkahmu, melapangkan rezekimu, menyehatkan tubuhmu, menenangkan pikiranmu, menjaga kedua orang tuamu dan semua keluargamu, serta mengabulkan doa-doa baik yang selama ini kamu simpan dalam diam.
-            </p>
-
-            <p>
-                dan apabila kelak nama kita masih tertulis dalam cerita yang sama, aku berharap kita dipertemukan kembali dalam keadaan yang jauh lebih baik, dengan hati yang lebih dewasa, pemahaman yang lebih luas, dan kesiapan untuk menjaga sesuatu yang telah Allah percayakan. aku tidak meminta kehidupan yang selalu mudah, aku hanya berharap jika memang kita bersama, semoga Allah selalu membimbing kita agar tidak kehilangan arah.
-            </p>
-
-            <p>
-                karena pada akhirnya, aku tidak hanya ingin melihatmu menjadi seseorang yang berhasil. aku juga ingin melihatmu menjadi seseorang yang bahagia, yang hatinya tenang, yang kehidupannya dipenuhi keberkahan, dan yang selalu memiliki alasan untuk bersyukur.
-            </p>
-
-            <p>
-                take care of yourself, sayang. please live a good life, pursue everything you've been dreaming of, and never forget that you deserve all the beautiful things you've been working so hard for. may Allah always be with you, in every step, in every prayer, and in every chapter of your life.
+            and rayhan, wherever life takes you, i hope you will always have a reason to be grateful, a heart that remains kind, and a life filled with things worth smiling for. with all the sincerity i could put into these words. may Allah always protect you and those you love.
             </p>
 
         </div>
 
-        <div class="navigation">
-
-            <button class="nav-btn" onclick="goToPage(3)">
-                Previous
-            </button>
-
-            <button class="nav-btn" onclick="goToPage(5)">
-                Next ♡
-            </button>
-
-        </div>
+        <button class="replay-btn" onclick="openLongText3()">
+           Next ♡
+        </button>
 
     </div>
-
 </section>
 
-<!-- =================================
-     PAGE 5 - PHOTO
-================================= -->
+<!-- =========================
+     PAGE 6 — LONG TEXT 3
+========================= -->
 
-<section id="page5" class="page">
+<section id="page6" class="page long-page">
+
+    <div class="bunting">
+        <div class="bunting-line"></div>
+        <div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div>
+    </div>
+
+    <div class="birthday-content">
+
+
+        <div class="birthday-message">
+
+            <p>
+            dan satu hal lagi, sayang. jangan pernah lupa untuk berterima kasih kepada kedua orang tuamu. kepada mereka yang sudah membesarkanmu, mendidikmu, mengajarkan banyak hal tentang kehidupan, mendukung langkah-langkahmu, dan tetap mengusahakan yang terbaik untukmu dengan segala kemampuan yang mereka miliki. mungkin tidak semua perjuangan mereka selalu terlihat olehmu, mungkin ada banyak hal yang mereka korbankan tanpa pernah mereka ceritakan. tetapi percayalah, ada doa-doa yang selalu mereka titipkan untuk kehidupanmu, bahkan ketika kamu sendiri tidak mengetahuinya. hormati mereka, sayangi mereka, bahagiakan mereka selagi masih ada kesempatan. jangan hanya ingin menjadi seseorang yang berhasil di mata dunia, tetapi jadilah seseorang yang keberhasilannya juga bisa membuat kedua orang tuamu tersenyum dengan bangga. puaskan hati mereka melalui hasil dari setiap perjuangan yang selama ini kamu usahakan. tunjukkan bahwa segala pendidikan, nasihat, dukungan, dan pengorbanan yang mereka berikan tidak pernah sia-sia.
+            </p>
+
+            <p>
+            aku berharap suatu hari nanti kamu bisa melihat mereka menikmati hasil dari segala lelah yang pernah mereka lalui untuk membesarkanmu ya dan apabila suatu hari nanti kamu sudah sampai pada titik yang selama ini kamu perjuangkan, ketika kedua orang tuamu sudah bisa tersenyum melihat pencapaianmu, ketika kamu sudah memiliki kehidupan yang lebih tertata dan siap memikul tanggung jawab yang lebih besar, semoga allah mempertemukanmu dengan seseorang yang bukan hanya ingin menemanimu menikmati dunia, tetapi juga ingin berjalan bersamamu menuju akhirat. seseorang yang nantinya bisa kamu tuntun menuju jannah-Nya, yang bersedia belajar bersamamu, saling mengingatkan ketika salah, saling menguatkan ketika lelah, dan saling menggenggam ketika kehidupan tidak berjalan sesuai harapan. seseorang yang tidak hanya ingin menjadi pasanganmu dalam keadaan bahagia, tetapi juga ingin menjadi temanmu dalam memperbaiki diri dan mendekatkan hati kepada Allah.
+            </p>
+
+            <p>
+            aku berharap kalian tidak hanya sibuk membangun rumah yang indah di dunia, tetapi juga sama-sama berusaha mempersiapkan tempat terbaik di akhirat. saling mengajarkan hal-hal baik, saling menjaga ibadah, saling mendoakan, dan tidak membiarkan satu sama lain berjalan terlalu jauh dari Allah. karena menurutku, salah satu bentuk cinta yang paling indah adalah ketika dua orang tidak hanya ingin bersama selama hidup di dunia, tetapi juga sama-sama berusaha agar kelak bisa dipertemukan kembali di surga-Nya. semoga kamu tidak terburu-buru dalam menentukan perjalanan hidupmu, rayhan. selesaikan apa yang sedang kamu perjuangkan, bahagiakan kedua orang tuamu, persiapkan dirimu menjadi laki-laki yang bertanggung jawab, dan jangan lupa memperbaiki hubunganmu dengan Allah. semoga ketika waktunya tiba, kamu sudah menjadi seseorang yang bukan hanya siap menerima cinta, tetapi juga siap memimpin, menjaga, menghargai, dan membawa seseorang yang kamu pilih menuju kebaikan.
+            </p>
+
+            <p>
+            dan di antara semua harapan yang aku tuliskan untuk kehidupanmu, ada satu hal yang diam-diam selalu aku doakan, yaitu semoga kamu tidak pernah kehilangan alasan untuk tetap menjadi seseorang yang baik, meskipun kehidupan terkadang tidak berjalan sesuai dengan apa yang kamu inginkan. semoga setiap langkah yang kamu ambil selalu diberikan kemudahan, setiap keputusan yang kamu pilih membawa kebaikan, dan setiap kesulitan yang kamu hadapi menjadikanmu laki-laki yang lebih kuat, lebih bijaksana, serta lebih dekat kepada Allah. aku ga tau sejauh apa perjalanan hidup akan membawa kita nantinya. ada banyak hal yang belum bisa kita pastikan, ada masa depan yang masih menjadi rahasia Allah, dan ada begitu banyak kemungkinan yang belum pernah kita bayangkan. tetapi satu hal yang ingin kamu tahu, aku selalu berharap kehidupan memperlakukanmu dengan baik.
+            </p>
+
+            <p>
+            aku ingin melihatmu tumbuh, mencapai hal-hal yang selama ini kamu impikan, menikmati hasil dari kerja kerasmu sendiri, dan suatu hari nanti bisa berkata kepada dirimu sendiri bahwa semua perjuanganmu ternyata tidak sia-sia. kalau suatu hari nanti kamu merasa lelah dengan dunia, semoga kamu selalu ingat bahwa kamu tidak harus menjadi kuat setiap waktu. kamu boleh beristirahat, boleh merasa sedih, boleh mengakui bahwa ada hal-hal yang tidak sanggup kamu hadapi sendirian. jangan terlalu keras kepada dirimu sendiri hanya karena kamu memiliki banyak tanggung jawab dan impian yang ingin diwujudkan. kamu juga manusia yang berhak merasakan tenang, bahagia, dicintai, dan dihargai.
+            </p>
+
+            <p>
+            aku mungkin tidak selalu memiliki kata-kata yang tepat untuk setiap keadaanmu. mungkin ada saatnya aku tidak tau bagaimana cara memahami isi pikiranmu, atau bagaimana membuat keadaan terasa sedikit lebih ringan. tetapi percayalah, aku selalu ingin belajar memahami dirimu, bukan hanya ketika kamu sedang bahagia dan penuh semangat, melainkan juga ketika kamu sedang berada di titik terendah dalam hidupmu. dan jika suatu hari nanti Allah mengizinkanku menjadi bagian dari perjalanan panjangmu, aku berharap kita bisa tumbuh tanpa harus saling membatasi impian masing-masing. aku ingin melihatmu berhasil dengan segala hal yang kamu perjuangkan, begitu pula aku ingin terus mengusahakan kehidupan dan masa depanku sendiri.
+            </p>
+
+            <p>
+            aku ingin kita menjadi dua manusia yang saling mendukung, bukan saling menghalangi saling menguatkan, bukan saling melemahkan dan saling mengingatkan bahwa kehidupan ini bukan hanya tentang siapa yang lebih cepat sampai, tetapi tentang bagaimana kita tetap berada di jalan yang benar. aku tidak ingin cinta membuatmu berhenti mengejar cita-cita, dan aku pun tidak ingin cita-citaku membuat kita lupa untuk saling menghargai. jika memang kita ditakdirkan untuk berjalan bersama, semoga kita bisa menjadi tempat pulang yang menenangkan satu sama lain. bukan rumah yang selalu sempurna tanpa perbedaan, tetapi rumah yang di dalamnya ada kesediaan untuk mendengarkan, memahami, memaafkan, dan memperbaiki segala sesuatu bersama-sama.
+            </p>
+
+            <p>
+            aku ingin suatu hari nanti, ketika kita mengingat kembali masa-masa sulit yang pernah dilewati, kita bisa tersenyum karena ternyata Allah telah membawa kita sejauh ini. kita bisa mengenang bagaimana masing-masing dari kita pernah berjuang dengan caranya sendiri, bagaimana kita pernah memiliki banyak ketakutan, dan bagaimana doa-doa yang dahulu hanya bisa kita langitkan perlahan menemukan jalannya.
+            </p>
+
+            <p>
+            rayhan, terima kasih sudah menjadi seseorang yang pernah hadir dan memberikan warna dalam bagian kehidupanku. aku tidak tau bagaimana kamu akan mengingat semua ini nantinya, tetapi aku berharap kamu bisa memahami bahwa segala sesuatu yang aku tuliskan bukan semata-mata karena aku ingin menjadi seseorang yang penting dalam hidupmu. aku hanya ingin menyampaikan betapa berharganya kehidupanmu, betapa banyak hal baik yang masih pantas kamu dapatkan, dan betapa besar harapanku agar kamu selalu menemukan kebahagiaan dalam setiap perjalananmu.
+            </p>
+
+            <p>
+            jangan pernah merasa bahwa kamu harus membuktikan segalanya kepada semua orang. cukup teruslah menjadi lebih baik dari dirimu yang kemarin. perjuangkan apa yang memang layak diperjuangkan, jaga orang-orang yang tulus menyayangimu, dan jangan sampai kesibukan mengejar masa depan membuatmu lupa menikmati kehidupan yang sedang kamu jalani hari ini. semoga Allah selalu menjaga langkahmu, melapangkan rezekimu, menyehatkan tubuhmu, menenangkan pikiranmu, menjaga kedua orang tuamu dan semua keluargamu, serta mengabulkan doa-doa baik yang selama ini kamu simpan dalam diam.
+            </p>
+
+            <p>
+            dan apabila kelak nama kita masih tertulis dalam cerita yang sama, aku berharap kita dipertemukan kembali dalam keadaan yang jauh lebih baik, dengan hati yang lebih dewasa, pemahaman yang lebih luas, dan kesiapan untuk menjaga sesuatu yang telah Allah percayakan. aku tidak meminta kehidupan yang selalu mudah, aku hanya berharap jika memang kita bersama, semoga Allah selalu membimbing kita agar tidak kehilangan arah. karena pada akhirnya, aku tidak hanya ingin melihatmu menjadi seseorang yang berhasil. aku juga ingin melihatmu menjadi seseorang yang bahagia, yang hatinya tenang, yang kehidupannya dipenuhi keberkahan, dan yang selalu memiliki alasan untuk bersyukur.
+            </p>
+
+            <p>
+            take care of yourself, sayang. please live a good life, pursue everything you've been dreaming of, and never forget that you deserve all the beautiful things you've been working so hard for. may Allah always be with you, in every step, in every prayer, and in every chapter of your life.
+            </p>
+
+        </div>
+
+
+        <button class="replay-btn" onclick="openPhoto()">
+         Next ♡
+        </button>
+
+    </div>
+</section>
+
+<!-- =========================
+     PAGE 7 — PHOTO
+========================= -->
+
+<section id="page7" class="page">
 
     <div class="photo-page">
 
         <div class="photo-label">
-           a prayer, carried by love ♡
+             a prayer, carried by love ♡
         </div>
 
         <div class="big-photo-frame">
-
             <img
                 src="foto1.jpg"
-                alt="A little memory"
+                alt="A special memory"
                 class="final-photo"
             >
-
         </div>
 
         <div class="photo-caption">
            in loving memory, forever in our prayers
         </div>
 
-        <button class="nav-btn" onclick="replay()">
+        <button class="replay-btn" onclick="replay()">
             ↻ Start Again
         </button>
 
@@ -842,9 +882,7 @@ body {
 
 </section>
 
-<!-- =================================
-     MUSIC
-================================= -->
+<!-- MUSIC -->
 
 <audio id="music" loop preload="auto">
     <source src="music.mp3" type="audio/mpeg">
@@ -854,8 +892,7 @@ body {
     class="music-button"
     id="musicButton"
     onclick="toggleMusic()"
-    aria-label="Toggle music"
->
+    aria-label="Toggle background music">
     ♪
 </button>
 
@@ -863,92 +900,55 @@ body {
 
 <script>
 
-/* =================================
-   PASSWORD SETTINGS
-================================= */
+/* =========================
+   PIN SETTINGS
+========================= */
 
-// GANTI PASSWORD DI SINI
-const CORRECT_PIN = "1912";
+const correctPIN = "1912";
+let enteredPIN = "";
 
-let enteredPin = "";
-
-/* =================================
-   PAGE ELEMENTS
-================================= */
-
-const pages = [
-    document.getElementById("page1"),
-    document.getElementById("page2"),
-    document.getElementById("page3"),
-    document.getElementById("page4"),
-    document.getElementById("page5")
+const pinBoxes = [
+    document.getElementById("box1"),
+    document.getElementById("box2"),
+    document.getElementById("box3"),
+    document.getElementById("box4")
 ];
 
-const music = document.getElementById("music");
-const musicButton = document.getElementById("musicButton");
+function updatePinDisplay(){
 
-let musicPlaying = false;
+    pinBoxes.forEach((box,index)=>{
 
-/* =================================
-   PIN DISPLAY
-================================= */
-
-function updatePinDisplay() {
-
-    for (let i = 0; i < 4; i++) {
-
-        const box = document.getElementById("box" + i);
-
-        if (enteredPin[i]) {
-
+        if(enteredPIN[index]){
             box.textContent = "●";
             box.classList.add("filled");
-
-        } else {
-
+        }else{
             box.textContent = "";
             box.classList.remove("filled");
-
         }
 
-        box.classList.toggle(
-            "selected",
-            i === enteredPin.length
-        );
-
-    }
+    });
 
 }
 
-/* =================================
-   ADD PIN
-================================= */
+function addNumber(number){
 
-function addPin(number) {
+    if(enteredPIN.length >= 4) return;
 
-    if (enteredPin.length >= 4) return;
-
-    enteredPin += number;
-
-    document.getElementById("pinError").textContent = "";
+    enteredPIN += number;
 
     updatePinDisplay();
 
-    if (enteredPin.length === 4) {
+    if(enteredPIN.length === 4){
 
-        setTimeout(checkPin, 250);
+        setTimeout(checkPIN,250);
 
     }
 
 }
 
-/* =================================
-   DELETE PIN
-================================= */
+function clearPin(){
 
-function deletePin() {
-
-    enteredPin = enteredPin.slice(0, -1);
+    enteredPIN = "";
 
     updatePinDisplay();
 
@@ -956,111 +956,154 @@ function deletePin() {
 
 }
 
-/* =================================
-   CLEAR PIN
-================================= */
+function checkPIN(){
 
-function clearPin() {
-
-    enteredPin = "";
-
-    updatePinDisplay();
-
-    document.getElementById("pinError").textContent = "";
-
-}
-
-/* =================================
-   CHECK PASSWORD
-================================= */
-
-function checkPin() {
-
-    if (enteredPin.length !== 4) {
-
-        document.getElementById("pinError").textContent =
-            "Please enter all 4 numbers ♡";
-
-        return;
-
-    }
-
-    if (enteredPin === CORRECT_PIN) {
+    if(enteredPIN === correctPIN){
 
         document.getElementById("pinError").textContent = "";
 
         startMusic();
 
-        goToPage(2);
+        showPage(2);
 
-    } else {
+    }else{
 
         document.getElementById("pinError").textContent =
-            "Oops! Wrong password, try again ♡";
+            "Wrong PIN. Try again ♡";
 
-        enteredPin = "";
+        enteredPIN = "";
 
-        updatePinDisplay();
+        setTimeout(updatePinDisplay,300);
 
     }
 
 }
 
-/* =================================
+/* =========================
    PAGE NAVIGATION
-================================= */
+========================= */
 
-function goToPage(pageNumber) {
+const pages = [
+    "page1",
+    "page2",
+    "page3",
+    "page4",
+    "page5",
+    "page6",
+    "page7"
+];
 
-    pages.forEach(page => {
+function showPage(pageNumber){
 
-        page.classList.remove("active");
+    pages.forEach(id=>{
+
+        document.getElementById(id).classList.remove("active");
 
     });
 
-    const targetPage = pages[pageNumber - 1];
+    const target = document.getElementById("page"+pageNumber);
 
-    targetPage.classList.add("active");
+    target.classList.add("active");
 
-    targetPage.scrollTop = 0;
+    target.scrollTop = 0;
+
+}
+
+/* =========================
+   ENVELOPE
+========================= */
+
+const envelope = document.getElementById("envelope");
+
+function openEnvelope(){
+
+    envelope.classList.add("open");
+
+    startMusic();
+
+    setTimeout(()=>{
+
+        showPage(3);
+
+    },650);
+
+}
+
+/* =========================
+   LONG TEXT NAVIGATION
+========================= */
+
+function openLongText1(){
+
+    showPage(4);
 
     startMusic();
 
 }
 
-/* =================================
-   MUSIC
-================================= */
+function openLongText2(){
 
-function startMusic() {
+    showPage(5);
+
+    startMusic();
+
+}
+
+function openLongText3(){
+
+    showPage(6);
+
+    startMusic();
+
+}
+
+function openPhoto(){
+
+    showPage(7);
+
+    startMusic();
+
+}
+
+/* =========================
+   MUSIC
+========================= */
+
+const music = document.getElementById("music");
+
+const musicButton = document.getElementById("musicButton");
+
+let musicPlaying = false;
+
+function startMusic(){
 
     music.volume = 0.55;
 
     music.play()
 
-        .then(() => {
+    .then(()=>{
 
-            musicPlaying = true;
+        musicPlaying = true;
 
-            musicButton.innerHTML = "♫";
+        musicButton.innerHTML = "♫";
 
-        })
+    })
 
-        .catch(() => {
+    .catch(()=>{
 
-            musicPlaying = false;
+        musicPlaying = false;
 
-        });
+    });
 
 }
 
-function toggleMusic() {
+function toggleMusic(){
 
-    if (music.paused) {
+    if(music.paused){
 
         startMusic();
 
-    } else {
+    }else{
 
         music.pause();
 
@@ -1072,95 +1115,83 @@ function toggleMusic() {
 
 }
 
-/* =================================
-   REPLAY
-================================= */
+/* =========================
+   RESTART
+========================= */
 
-function replay() {
+function replay(){
 
-    enteredPin = "";
+    envelope.classList.remove("open");
+
+    enteredPIN = "";
 
     updatePinDisplay();
 
     document.getElementById("pinError").textContent = "";
 
-    goToPage(1);
+    showPage(1);
 
 }
 
-/* =================================
+/* =========================
    FLOATING HEARTS
-================================= */
+========================= */
 
-function createHeart() {
+function createHeart(){
 
-    const activeLongPage = pages.slice(1, 4).some(
-        page => page.classList.contains("active")
-    );
+    const activeLongPage =
+        document.querySelector(".long-page.active");
 
-    if (!activeLongPage) return;
+    if(!activeLongPage &&
+       !document.getElementById("page7").classList.contains("active")){
+        return;
+    }
 
     const heart = document.createElement("div");
 
     heart.className = "heart";
 
-    heart.textContent =
-        Math.random() > 0.5 ? "♡" : "♥";
+    heart.innerHTML = Math.random() > 0.5 ? "♡" : "♥";
 
-    heart.style.left =
-        Math.random() * 100 + "%";
+    heart.style.left = Math.random()*100+"%";
 
     heart.style.fontSize =
-        (12 + Math.random() * 12) + "px";
+        (12+Math.random()*12)+"px";
 
     heart.style.animationDuration =
-        (5 + Math.random() * 5) + "s";
+        (5+Math.random()*5)+"s";
 
     document.body.appendChild(heart);
 
-    setTimeout(() => {
+    setTimeout(()=>{
 
         heart.remove();
 
-    }, 10000);
+    },10000);
 
 }
 
-setInterval(createHeart, 1300);
+setInterval(createHeart,1300);
 
-/* =================================
-   INITIALIZE
-================================= */
+/* =========================
+   PREVENT DOUBLE TAP ZOOM
+========================= */
 
-updatePinDisplay();
+let lastTouchEnd = 0;
 
-/* =================================
-   KEYBOARD SUPPORT
-================================= */
+document.addEventListener("touchend",function(event){
 
-document.addEventListener("keydown", function(event) {
+    const now = Date.now();
 
-    if (!pages[0].classList.contains("active")) return;
+    if(now-lastTouchEnd <= 300){
 
-    if (/^[0-9]$/.test(event.key)) {
-
-        addPin(event.key);
+        event.preventDefault();
 
     }
 
-    if (event.key === "Backspace") {
+    lastTouchEnd = now;
 
-        deletePin();
-
-    }
-
-    if (event.key === "Enter") {
-
-        checkPin();
-
-    }
-
-});
+},false);
 
 </script>
 
